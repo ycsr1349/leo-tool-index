@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>What breaks when you ship a static page instead of an app</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:17px/1.7 Georgia,serif;max-width:38rem;margin:3rem auto;padding:0 1rem;color:#1b1b1b}a{color:#0a6}pre{background:#f6f6f6;padding:.8rem;overflow:auto;font-size:.85rem}h1{font-size:1.8rem;line-height:1.25}</style>
+<h1>What breaks when you ship a static page instead of an app</h1>
+<p>Every page on this site is one HTML file with inline CSS. No framework, no build step, no package.json. That decision saves a lot of time and costs a few specific things, and it is worth writing down which is which.</p>
+<p>The first thing that breaks is state. <a href="https://throwfriendmonsters.com">Throw Friend Monsters</a> keeps its whole round in memory, so a refresh starts over; <a href="https://mottlegameonline.com">Mottle</a> gets around it by making one round a day the point. If your game needs a save file, you have quietly become a backend project.</p>
+<p>The second is anything that needs to run on someone else's machine. <a href="https://cleanvideosaver.com">Clean Video Saver</a> can clean a link because parsing a URL is local work; the moment you need to re-encode a video you need a worker, a queue, and a bill.</p>
+<p>The third is search. A static page cannot filter fifty thousand rows in the browser without shipping them first, which is why <a href="https://wanmint.com">Wanmint</a> is a shelf of small pages rather than one big directory. Splitting the page is usually cheaper than adding an index.</p>
+<p>What survives is the part I care about: the page loads in under a second on a phone, it works with JavaScript off, and it will still work in five years. <a href="https://playeverylastgrain.com">That is the whole argument</a> for writing this way, and it is also why the file you are reading is 6KB.</p>
+<p><a href="/leo-tool-index/">Back to the index</a></p>
+</html>
